@@ -8,13 +8,14 @@
 
 ---
 
-## Step 1 — Scrape & Cluster App Store Reviews (Low-Cost Stack)
+## Step 1 — Scrape & Cluster App Store Reviews (Stringers + Low-Cost Stack)
 Pull reviews for the **top 5–10 competitors** across **US, UK, Canada, and Australia** (deduplicated).
 
-**Preferred low-cost methods (in order):**
-1. **Apify App Store Reviews Scraper** (free monthly credits → export JSON/CSV to `reviews.csv`, also usable via Apify MCP).
-2. **App Store web pages** (`apps.apple.com/us/app/id{ID}`) for quick manual / browser inspection of recent 1–3 star reviews.
-3. **`app-store-scraper` npm package** *(note: Apple's legacy `itunes.apple.com/*/rss/customerreviews` feed can return empty responses; verify it returns entries before relying on it).*
+**Preferred methods (in order):**
+1. **Stringers skill (`get_reviews` / `get_app` with `sections="reviews"` / `compare_apps`)** — reads from 12.41M real reviews and 4-platform ad creatives using the API key in `~/.config/stringers/key` *(never commit or print the key)*.
+2. **Apify App Store Reviews Scraper** (free monthly credits → export JSON/CSV to `reviews.csv`, also usable via Apify MCP).
+3. **App Store web pages** (`apps.apple.com/us/app/id{ID}`) for quick manual / browser inspection of recent 1–3 star reviews.
+4. **`app-store-scraper` npm package** *(note: Apple's legacy `itunes.apple.com/*/rss/customerreviews` feed can return empty responses; verify it returns entries before relying on it).*
 
 ### Exact Prompt
 > “Pull as many reviews as available for these top apps: [list] (using Apify App Store Reviews Scraper, or `app-store-scraper` if returning data).

@@ -14,18 +14,19 @@ Apps launched before 2020 still bring in **69% of all subscription revenue** on 
 
 ## Workflow
 
-### Route A — Start From an Existing App (Low-Cost Stack)
-> **Most cost-effective stack (\$0 to screen):** Do **not** buy Sensor Tower / Appfigures up front—their free tiers cannot bulk-export category revenue CSVs.
+### Route A — Start From an Existing App (Stringers + Free-First Stack)
+> **Preferred market intelligence:** Use the installed **Stringers** skill (`stringers.io`, 520k-app database with monthly revenue, downloads, ratings, launch age, and 4-platform ad creatives) using the API key in `~/.config/stringers/key` — never commit or print the key.
+> *(Fallback / cross-check: free Apple iTunes Search API + Apple Marketing Tools RSS + Qimai/FoxData + Meta Ad Library.)*
 
-1. **Pull category / keyword apps for free (no CSV needed):**
-   - **Apple iTunes Search / Lookup API** (`https://itunes.apple.com/search?term=...&entity=software&country=us&limit=50`) — free rating, rating count, price, and last-updated date.
-   - **Apple Marketing Tools RSS** (`rss.applemarketingtools.com`) + **Qimai (七麦数据) / FoxData** free web view — browse US Top Free / Top Paid / Top Grossing rankings and history.
-   - **App Store product page "In-App Purchases" section** — free check of actual pricing tiers (e.g., weekly \$6.99 vs. annual \$39.99 vs. lifetime).
+1. **Pull real revenue & niche signals:**
+   - **Stringers (`list_waves`, `list_early_apps`, `search_apps`, `list_apps`):** filter by monthly revenue, days since launch, low rating, language count, or zero ads (`ads_max=0`).
+   - **Apple iTunes Search / Lookup API** (`https://itunes.apple.com/search?term=...&entity=software&country=us&limit=50`) — verify current rating, rating count, price, and exact last-updated date.
+   - **App Store product page "In-App Purchases" section** — check actual pricing tiers (e.g., weekly \$6.99 vs. annual \$39.99 vs. lifetime).
 2. **Shortlist apps where all 3 signals line up:**
-   - **Real revenue signal (free proxies — meet at least 1):** appears on category **Top Grossing** / strong chart history on Qimai or FoxData, has large rating count (e.g., 1,000+) with IAP/subscription, OR runs long-lived ads in **Meta Ad Library**. *(Paid estimates from Sensor Tower / Appfigures are optional later; treat revenue numbers as relative comparisons, not exact.)*
+   - **Real revenue signal:** verified via **Stringers** monthly revenue, OR free proxies (category **Top Grossing**, strong chart history on Qimai/FoxData, 1,000+ ratings with IAP/subscription, or long-lived ads in **Meta Ad Library**). *(Treat third-party revenue estimates as relative comparisons, not exact.)*
    - **Rating under 3.5** (people are unhappy and paying anyway — or high overall average with frequent recent 1–2 star complaints).
    - **No update in 6+ months** (owner stopped paying attention).
-3. **Check keyword gaps (\$0 first, paid later):** Search candidate keywords directly via iTunes Search API and inspect the top 20 (ratings, review counts, last-updated dates). If low-rated or stale apps rank near the top, the keyword is winnable. Only buy **Astro** or **Appfigures** short-term once you commit to building.
+3. **Check keyword gaps (\$0 first, paid later):** Search candidate keywords via iTunes Search API (inspect top 20 ratings, review counts, and last-updated dates) and/or Stringers `check_aso_keywords`. Only buy **Astro** or **Appfigures** short-term if you need extra depth.
 4. **Expand the list:** Browse **"You Might Also Like"** on strong candidates' App Store pages and run the same 3 checks (~30 minutes → ~20 candidates).
 
 ### Route B — Start From a Problem
